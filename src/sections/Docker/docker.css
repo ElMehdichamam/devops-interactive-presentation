@@ -270,8 +270,10 @@
     flex-direction: column;
   }
   .schema-fleche {
-    transform: rotate(90deg);
     margin: 0 auto;
+  }
+  .schema-fleche svg {
+    transform: rotate(90deg);
   }
   .piles {
     grid-template-columns: 1fr;

@@ -181,6 +181,18 @@
 
 /* ---- Diapositive de conclusion : la boucle ---- */
 
+.boucle-colonnes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .boucle-colonnes {
+    grid-template-columns: 1fr;
+  }
+}
+
 .boucle-resume {
   display: flex;
   align-items: center;
@@ -233,5 +245,17 @@
   }
   .wf-compteur {
     margin-left: 0;
+  }
+  .wf-noeud-libelle {
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* 4 nœuds par ligne : les libellés (« Déploiement », « Prometheus »)
+     tiennent sur une ligne sans se chevaucher. Placée après la règle
+     900 px pour prévaloir à largeur égale. */
+  .wf-noeud-bouton {
+    width: 25%;
   }
 }

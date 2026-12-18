@@ -74,7 +74,7 @@ export function BoucleFinale() {
         </p>
       </div>
 
-      <div className="intro-colonnes" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
+      <div className="boucle-colonnes">
         {PRINCIPES.map((principe) => (
           <section key={principe.titre} className="compose-panneau" data-animate>
             <h3 className="compose-panneau-titre">{principe.titre}</h3>

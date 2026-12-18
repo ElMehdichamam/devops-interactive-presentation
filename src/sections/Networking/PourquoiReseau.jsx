@@ -51,7 +51,7 @@ export function PourquoiReseau() {
         </p>
       </div>
 
-      <div className="intro-colonnes" style={{ gridTemplateColumns: "repeat(3, 1fr)" }}>
+      <div className="intro-colonnes-3">
         {BESOINS.map((besoin) => (
           <section key={besoin.titre} className="compose-panneau" data-animate>
             <h3 className="compose-panneau-titre">{besoin.titre}</h3>

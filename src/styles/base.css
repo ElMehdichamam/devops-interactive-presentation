@@ -10,8 +10,56 @@ body,
   height: 100%;
 }
 
+/* Garde-fou anti-débordement horizontal global (les causes sont corrigées
+   dans les CSS de section ; ceci empêche tout débordement résiduel de
+   créer un défilement horizontal de page sur mobile). */
+html,
+body {
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+/* Les enfants de grilles ne doivent jamais forcer la grille plus large
+   que l'écran à cause d'un contenu long (code, tableaux, schémas). */
+.couverture-grille > *,
+.intro-colonnes > *,
+.intro-colonnes-3 > *,
+.compose-deux-colonnes > *,
+.couches-grille > *,
+.compose-code-grille > *,
+.outil-code-grille > *,
+.rv-explorateur > *,
+.instr-explorateur > *,
+.cicd-explorateur > *,
+.obs-explorateur > *,
+.svc-explorateur > *,
+.explorateur-commandes > *,
+.boucle-colonnes > *,
+.modele-pile > *,
+.grafana-panneaux > * {
+  min-width: 0;
+}
+
+/* Cibles tactiles : hauteur minimale confortable pour les contrôles
+   compacts répétés (boutons-pillules des explorateurs et steppers). */
+.scenario-bouton,
+.compose-bloc-bouton,
+.outil-bloc-bouton,
+.ports-preset,
+.comm-etape-bouton,
+.pipeline-etape-bouton {
+  min-height: 40px;
+}
+
 body {
   margin: 0;
+  overflow-wrap: break-word;
   background: var(--fond);
   color: var(--texte);
   font-family: var(--sans);

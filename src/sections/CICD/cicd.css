@@ -264,6 +264,14 @@
   margin-top: 0.9rem;
 }
 
+@media (max-width: 640px) {
+  .spectre-etiquettes {
+    flex-direction: column;
+    gap: 0.25rem;
+    font-size: 0.78rem;
+  }
+}
+
 @media (max-width: 900px) {
   .cicd-explorateur {
     grid-template-columns: 1fr;

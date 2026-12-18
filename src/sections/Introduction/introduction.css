@@ -6,6 +6,24 @@
   gap: 1.25rem;
 }
 
+.intro-colonnes-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .intro-colonnes-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .frise-etapes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .intro-panneau {
   border: 1px solid var(--bordure);
   border-radius: var(--rayon);

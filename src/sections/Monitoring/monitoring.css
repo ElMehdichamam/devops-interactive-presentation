@@ -307,9 +307,11 @@
   .prom-schema {
     flex-direction: column;
   }
-  .supervision-fleche,
-  .prom-fleche {
+  .supervision-fleche svg,
+  .prom-fleche svg {
     transform: rotate(90deg);
+  }
+  .prom-fleche {
     margin: 0 auto;
   }
   .obs-explorateur {

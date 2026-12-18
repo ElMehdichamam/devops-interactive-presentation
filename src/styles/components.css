@@ -3,11 +3,13 @@
 .bouton {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-height: 44px;
   gap: 0.45rem;
   background: var(--panneau);
   border: 1px solid var(--bordure-forte);
   border-radius: var(--rayon-petit);
-  padding: 0.45rem 0.9rem;
+  padding: 0.55rem 1rem;
   font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
@@ -85,10 +87,14 @@
 }
 
 .bouton-copier {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
   background: transparent;
   border: 1px solid var(--bordure);
   border-radius: var(--rayon-petit);
-  padding: 0.2rem 0.55rem;
+  padding: 0.35rem 0.65rem;
   font-size: 0.78rem;
   color: var(--texte-secondaire);
   cursor: pointer;
@@ -230,4 +236,33 @@
 .tableau-comparatif tbody tr:last-child th,
 .tableau-comparatif tbody tr:last-child td {
   border-bottom: none;
+}
+
+@media (max-width: 700px) {
+  .tableau-comparatif {
+    min-width: 560px;
+    font-size: 0.9rem;
+  }
+  .tableau-comparatif th,
+  .tableau-comparatif td {
+    padding: 0.6rem 0.7rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .bloc-code pre {
+    font-size: 0.82rem;
+  }
+  .bloc-code-numero {
+    flex-basis: 2.2rem;
+    padding-right: 0.6rem;
+  }
+  .bloc-code-entete {
+    padding: 0.5rem 0.7rem;
+    flex-wrap: wrap;
+    row-gap: 0.35rem;
+  }
+  .bloc-code-actions {
+    margin-left: auto;
+  }
 }

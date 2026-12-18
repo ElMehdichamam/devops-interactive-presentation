@@ -2,6 +2,10 @@
 
 .presentation {
   display: grid;
+  /* Colonne explicite en minmax(0,1fr) : sans elle, la colonne implicite
+     « auto » se dimensionne au contenu maximal du header et déborde
+     horizontalement sur les écrans étroits. */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   height: 100dvh;
   background:
@@ -31,6 +35,9 @@
   font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .barre-haute .marque-section {
@@ -39,6 +46,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .barre-haute .actions {
@@ -299,11 +307,42 @@
   }
 }
 
+@media (max-width: 900px) {
+  /* Le nom de section complet est déjà affiché dans la diapositive ;
+     sur tablette/portrait, le titre + les actions gardent toute la place. */
+  .barre-haute .marque-section {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .barre-haute {
+    padding-inline: 0.75rem;
+  }
+  .commandes {
+    padding-inline: 0.75rem;
+  }
+  .barre-haute .marque-titre {
+    font-size: 0.9rem;
+  }
+}
+
 @media (max-width: 560px) {
   .barre-haute .marque-section {
     display: none;
   }
   .compteur {
     font-size: 0.78rem;
+  }
+  .diapositive {
+    padding: 1.25rem 0.9rem 2rem;
+  }
+}
+
+@media (max-width: 400px) {
+  /* À 320-400 px, la marque complète et les actions ne tiennent pas sur une
+     ligne : on masque le titre (compteur + Sommaire restent, prioritaires). */
+  .barre-haute .marque-titre {
+    display: none;
   }
 }
