@@ -1,0 +1,237 @@
+/* Styles propres à la section « Le workflow DevOps complet » */
+
+/* ---- Lecteur du workflow complet ---- */
+
+.wf-joueur {
+  margin-top: 0.5rem;
+}
+
+.wf-piste {
+  position: relative;
+  margin: 0.4rem 0 0.2rem;
+  padding: 0 0.5rem;
+}
+
+.wf-ligne-fond,
+.wf-ligne-remplie {
+  position: absolute;
+  top: 1.95rem;
+  left: 5%;
+  right: 5%;
+  height: 5px;
+  border-radius: 999px;
+}
+
+.wf-ligne-fond {
+  background: var(--bordure);
+}
+
+.wf-ligne-remplie {
+  right: auto;
+  background: linear-gradient(90deg, var(--accent), var(--succes));
+  transition: width 600ms ease;
+}
+
+.wf-noeuds {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+.wf-noeud-bouton {
+  width: 10%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.15rem;
+}
+
+.wf-noeud-cercle {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 3px solid var(--bordure-forte);
+  background: var(--panneau);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texte-secondaire);
+  transition: border-color 300ms ease, color 300ms ease, background 300ms ease,
+    box-shadow 300ms ease;
+  flex-shrink: 0;
+}
+
+.wf-noeud-cercle svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.wf-noeud-bouton:hover .wf-noeud-cercle {
+  border-color: var(--accent);
+}
+
+.wf-noeud-bouton.termine .wf-noeud-cercle {
+  border-color: var(--succes);
+  color: var(--succes);
+  background: rgba(52, 211, 153, 0.12);
+}
+
+.wf-noeud-bouton.actif .wf-noeud-cercle {
+  border-color: var(--accent);
+  color: #06121f;
+  background: var(--accent);
+  animation: wf-pulsation 1.6s ease-in-out infinite;
+}
+
+@keyframes wf-pulsation {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--accent-fond);
+  }
+  50% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+.wf-noeud-libelle {
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-align: center;
+  color: var(--texte-secondaire);
+}
+
+.wf-noeud-bouton.actif .wf-noeud-libelle {
+  color: var(--texte);
+}
+
+/* ---- Contrôles du lecteur ---- */
+
+.wf-controles {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1.1rem 0;
+}
+
+.wf-compteur {
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  color: var(--texte-secondaire);
+  margin-left: auto;
+}
+
+.wf-progression {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--bordure);
+  overflow: hidden;
+  margin-bottom: 1.15rem;
+}
+
+.wf-progression-remplie {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--succes));
+  transition: width 600ms ease;
+}
+
+/* ---- Détail d'étape ---- */
+
+.wf-detail {
+  border: 1px solid var(--bordure-forte);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.3rem 1.5rem;
+  animation: wf-apparition 350ms ease;
+}
+
+@keyframes wf-apparition {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.wf-detail-titre {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.55rem;
+}
+
+.wf-detail-texte {
+  color: var(--texte-secondaire);
+  max-width: 58rem;
+}
+
+.wf-detail .bloc-code {
+  margin: 1rem 0 0;
+}
+
+/* ---- Diapositive de conclusion : la boucle ---- */
+
+.boucle-resume {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.2rem 1.3rem;
+  margin: 0.5rem 0 1.4rem;
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-align: center;
+}
+
+.boucle-resume .boucle-etape {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.boucle-resume svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--accent);
+}
+
+.boucle-resume .boucle-fleche {
+  color: var(--texte-discret);
+}
+
+.boucle-resume .boucle-fleche svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .wf-ligne-fond,
+  .wf-ligne-remplie {
+    display: none;
+  }
+  .wf-noeuds {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .wf-noeud-bouton {
+    width: 20%;
+  }
+  .wf-compteur {
+    margin-left: 0;
+  }
+}

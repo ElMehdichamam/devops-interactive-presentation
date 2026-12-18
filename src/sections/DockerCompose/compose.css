@@ -1,0 +1,125 @@
+/* Styles propres à la section « Docker Compose » */
+
+.compose-deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.compose-panneau {
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.25rem 1.35rem;
+}
+
+.compose-panneau-titre {
+  font-size: 1.1rem;
+  font-weight: 750;
+  margin-bottom: 0.8rem;
+}
+
+.compose-panneau ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  color: var(--texte-secondaire);
+  padding-left: 1.2rem;
+}
+
+.compose-panneau li strong {
+  color: var(--texte);
+}
+
+/* ---- Explorateur de code YAML par blocs ---- */
+
+.compose-blocs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1.1rem;
+}
+
+.compose-bloc-bouton {
+  background: var(--panneau-2);
+  border: 1px solid var(--bordure-forte);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-rapide);
+}
+
+.compose-bloc-bouton:hover {
+  border-color: var(--accent);
+}
+
+.compose-bloc-bouton.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+  color: var(--texte);
+}
+
+.compose-code-grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.compose-explication {
+  border: 1px solid var(--bordure-forte);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.15rem 1.35rem;
+  animation: compose-apparition 250ms ease;
+}
+
+@keyframes compose-apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.compose-explication h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.6rem;
+}
+
+.compose-explication p {
+  color: var(--texte-secondaire);
+}
+
+.compose-explication p + p {
+  margin-top: 0.6rem;
+}
+
+.compose-explication ul {
+  margin-top: 0.4rem;
+  padding-left: 1.2rem;
+  color: var(--texte-secondaire);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.compose-explication code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .compose-deux-colonnes,
+  .compose-code-grille {
+    grid-template-columns: 1fr;
+  }
+}

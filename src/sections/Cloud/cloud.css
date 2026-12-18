@@ -1,0 +1,273 @@
+/* Styles propres à la section « Cloud computing et DevOps » */
+
+/* ---- Pile de responsabilités IaaS/PaaS/SaaS ---- */
+
+.modele-pile {
+  display: grid;
+  grid-template-columns: 1fr 12rem;
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+.modele-couches {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.modele-couche {
+  border: 1px solid var(--bordure);
+  border-left: 5px solid var(--texte-discret);
+  border-radius: var(--rayon-petit);
+  background: var(--panneau-2);
+  padding: 0.7rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.modele-couche.nom-couche {
+  font-weight: 750;
+}
+
+.modele-couche.chez-fournisseur {
+  border-left-color: var(--accent);
+}
+
+.modele-couche.chez-utilisateur {
+  border-left-color: var(--attention);
+}
+
+.modele-responsable {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--texte-secondaire);
+}
+
+.modele-boutons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.modele-bouton {
+  background: var(--panneau-2);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color var(--transition-rapide);
+}
+
+.modele-bouton:hover {
+  border-color: var(--accent);
+}
+
+.modele-bouton.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+}
+
+.modele-bouton-nom {
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.modele-bouton-resume {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--texte-secondaire);
+  margin-top: 0.15rem;
+}
+
+/* ---- Schémas public / privé / hybride ---- */
+
+.type-schema {
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--fond);
+  padding: 1.1rem 1.2rem;
+  margin: 0.4rem 0 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.type-boite {
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau);
+  padding: 0.85rem 1.1rem;
+  text-align: center;
+  min-width: 10rem;
+}
+
+.type-boite svg {
+  width: 1.8rem;
+  height: 1.8rem;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.type-boite.accent {
+  border-color: var(--accent);
+}
+
+.type-lien {
+  color: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.type-lien svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ---- Explorateur de services cloud ---- */
+
+.svc-explorateur {
+  display: grid;
+  grid-template-columns: 14.5rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+.svc-liste {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.svc-item {
+  width: 100%;
+  text-align: left;
+  background: var(--panneau-2);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  transition: border-color var(--transition-rapide);
+}
+
+.svc-item:hover {
+  border-color: var(--accent);
+}
+
+.svc-item.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+}
+
+.svc-item-nom {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.svc-item-resume {
+  font-size: 0.78rem;
+  color: var(--texte-secondaire);
+  line-height: 1.35;
+}
+
+.svc-detail {
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.25rem 1.4rem;
+  animation: svc-apparition 250ms ease;
+}
+
+@keyframes svc-apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.svc-detail-titre {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.svc-detail p {
+  color: var(--texte-secondaire);
+  margin-top: 0.6rem;
+}
+
+.svc-fournisseurs {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.svc-fournisseur {
+  display: grid;
+  grid-template-columns: 8.5rem 1fr;
+  gap: 0.8rem;
+  border-top: 1px solid var(--bordure);
+  padding-top: 0.55rem;
+  font-size: 0.92rem;
+}
+
+.svc-fournisseur-nom {
+  font-weight: 750;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.svc-fournisseur-services {
+  color: var(--texte-secondaire);
+}
+
+@media (max-width: 900px) {
+  .modele-pile {
+    grid-template-columns: 1fr;
+  }
+  .modele-boutons {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .svc-explorateur {
+    grid-template-columns: 1fr;
+  }
+  .svc-liste {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+  }
+  .svc-item {
+    flex: 0 0 11rem;
+  }
+  .svc-item-resume {
+    display: none;
+  }
+  .svc-fournisseur {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+}

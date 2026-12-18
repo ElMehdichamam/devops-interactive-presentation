@@ -1,0 +1,32 @@
+# Contexte de build réduit au strict nécessaire (voir section 3).
+
+# Dépendances et artefacts : régénérés dans l'image
+node_modules
+dist
+dist-ssr
+coverage
+.npm
+
+# Contrôle de version et fichiers de l'IDE
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+
+# Secrets et configuration locale : jamais dans l'image
+.env
+.env.*
+!.env.example
+
+# Code tiers vendu avec l'environnement de développement (skills) :
+# hors application, inutile dans le contexte de build
+.agents
+
+# Journaux et fichiers temporaires
+*.log
+npm-debug.log*
+
+# Fichiers de la plomberie Docker elle-même
+Dockerfile
+.dockerignore

@@ -1,0 +1,32 @@
+:root {
+  /* Palette — nuit terminal, jamais de blanc éclatant pour le projecteur */
+  --fond: #0b0f17;
+  --panneau: #111826;
+  --panneau-2: #0d1420;
+  --bordure: #22304a;
+  --bordure-forte: #31445f;
+  --texte: #e8eef7;
+  --texte-secondaire: #9fb0c3;
+  --texte-discret: #6e8199;
+
+  /* Accent piloté par la diapositive courante (--accent renseigné en JS) */
+  --accent: #38bdf8;
+  --accent-fond: rgba(56, 189, 248, 0.12);
+
+  --succes: #34d399;
+  --attention: #f59e0b;
+  --danger: #f87171;
+
+  --sans: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas,
+    "Liberation Mono", monospace;
+
+  --rayon: 10px;
+  --rayon-petit: 6px;
+  --largeur-contenu: 1180px;
+  --hauteur-barres: 52px;
+
+  --transition-rapide: 160ms ease;
+
+  color-scheme: dark;
+}

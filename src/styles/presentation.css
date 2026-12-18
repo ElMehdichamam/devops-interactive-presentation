@@ -1,0 +1,309 @@
+/* ---- Shell de présentation plein écran ---- */
+
+.presentation {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100dvh;
+  background:
+    radial-gradient(900px 500px at 85% -10%, var(--accent-fond), transparent 60%),
+    var(--fond);
+}
+
+.barre-haute {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--hauteur-barres);
+  padding: 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--bordure);
+  background: rgba(11, 15, 23, 0.85);
+}
+
+.barre-haute .marque {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.barre-haute .marque-titre {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.barre-haute .marque-section {
+  color: var(--accent);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barre-haute .actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.compteur {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--texte-secondaire);
+  white-space: nowrap;
+}
+
+.zone-diapositive {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.diapositive {
+  max-width: var(--largeur-contenu);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* En-tête de diapositive : la section est une information structurelle */
+.diapositive-entete {
+  margin-bottom: 1.75rem;
+  max-width: 46rem;
+}
+
+.diapositive-section {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+
+.diapositive-titre {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 750;
+}
+
+.diapositive-intro {
+  margin-top: 0.75rem;
+  color: var(--texte-secondaire);
+  font-size: 1.08rem;
+}
+
+/* ---- Barre de progression + commandes ---- */
+
+.barre-basse {
+  border-top: 1px solid var(--bordure);
+  background: rgba(11, 15, 23, 0.9);
+}
+
+.progression {
+  height: 3px;
+  background: var(--bordure);
+}
+
+.progression-remplie {
+  height: 100%;
+  background: var(--accent);
+  transition: width 300ms ease;
+}
+
+.commandes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: var(--hauteur-barres);
+  padding: 0.5rem 1.25rem;
+  max-width: var(--largeur-contenu);
+  margin: 0 auto;
+}
+
+.commandes .groupe {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.commandes .aide {
+  color: var(--texte-discret);
+  font-size: 0.85rem;
+}
+
+/* ---- Sommaire (panneau latéral) ---- */
+
+.sommaire-fond {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 7, 12, 0.7);
+  z-index: 40;
+}
+
+.sommaire {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(26rem, 92vw);
+  background: var(--panneau);
+  border-left: 1px solid var(--bordure-forte);
+  overflow-y: auto;
+  padding: 1.25rem;
+}
+
+.sommaire-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.sommaire-titre {
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.sommaire-liste {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sommaire-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--rayon);
+  padding: 0.65rem 0.8rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sommaire-item:hover {
+  background: var(--panneau-2);
+}
+
+.sommaire-item.courant {
+  border-color: var(--bordure-forte);
+  background: var(--panneau-2);
+}
+
+.sommaire-item .nom {
+  font-weight: 650;
+}
+
+.sommaire-item .nom::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+  background: var(--couleur-section, var(--accent));
+  margin-right: 0.55rem;
+}
+
+.sommaire-item .description {
+  color: var(--texte-secondaire);
+  font-size: 0.88rem;
+}
+
+/* ---- Couverture ---- */
+
+.couverture {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 52rem;
+}
+
+.couverture-titre {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.couverture-titre .accent {
+  color: var(--accent);
+}
+
+.couverture-sous-titre {
+  margin-top: 1.25rem;
+  font-size: 1.2rem;
+  color: var(--texte-secondaire);
+  max-width: 40rem;
+}
+
+.couverture-grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  align-items: start;
+}
+
+.couverture-objectifs {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.couverture-objectifs li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+}
+
+.couverture-objectifs .puce {
+  color: var(--accent);
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+/* ---- Placeholder Stage 2 ---- */
+
+.placeholder-carte {
+  border: 1px dashed var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.5rem;
+  max-width: 44rem;
+}
+
+.placeholder-carte p + p {
+  margin-top: 0.75rem;
+  color: var(--texte-secondaire);
+}
+
+@media (max-width: 860px) {
+  .couverture-grille {
+    grid-template-columns: 1fr;
+  }
+  .commandes .aide {
+    display: none;
+  }
+  .diapositive {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .barre-haute .marque-section {
+    display: none;
+  }
+  .compteur {
+    font-size: 0.78rem;
+  }
+}

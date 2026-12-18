@@ -1,0 +1,332 @@
+/* Styles propres à la section « Monitoring et observabilité » */
+
+/* ---- Boucle de supervision (diapositive 1) ---- */
+
+.supervision-flux {
+  display: flex;
+  align-items: stretch;
+  gap: 0.9rem;
+  margin: 0.5rem 0 1.25rem;
+  flex-wrap: wrap;
+}
+
+.supervision-boite {
+  flex: 1 1 10rem;
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.supervision-boite svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--accent);
+}
+
+.supervision-titre {
+  font-weight: 750;
+}
+
+.supervision-texte {
+  color: var(--texte-secondaire);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.supervision-fleche {
+  align-self: center;
+  color: var(--accent);
+  flex-shrink: 0;
+  display: flex;
+}
+
+.supervision-fleche svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+/* ---- Explorateur des trois piliers ---- */
+
+.obs-explorateur {
+  display: grid;
+  grid-template-columns: 13.5rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+.obs-liste {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.obs-item {
+  width: 100%;
+  text-align: left;
+  background: var(--panneau-2);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  padding: 0.6rem 0.8rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  transition: border-color var(--transition-rapide);
+}
+
+.obs-item:hover {
+  border-color: var(--accent);
+}
+
+.obs-item.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+}
+
+.obs-item-nom {
+  font-weight: 800;
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.obs-item-nom svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--accent);
+}
+
+.obs-item-resume {
+  font-size: 0.78rem;
+  color: var(--texte-secondaire);
+  line-height: 1.35;
+}
+
+.obs-detail {
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.25rem 1.4rem;
+  animation: obs-apparition 250ms ease;
+}
+
+@keyframes obs-apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.obs-detail-titre {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.obs-detail h3 {
+  font-size: 0.95rem;
+  margin: 1.05rem 0 0.4rem;
+  color: var(--accent);
+}
+
+.obs-detail p {
+  color: var(--texte-secondaire);
+}
+
+.obs-detail ul {
+  margin-top: 0.4rem;
+  padding-left: 1.2rem;
+  color: var(--texte-secondaire);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* ---- Schéma Prometheus ---- */
+
+.prom-schema {
+  display: flex;
+  align-items: stretch;
+  gap: 0.9rem;
+  margin: 0.5rem 0 1.25rem;
+  flex-wrap: wrap;
+}
+
+.prom-noeud {
+  flex: 1 1 10.5rem;
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 0.95rem 1.05rem;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: border-color var(--transition-rapide);
+}
+
+.prom-noeud:hover {
+  border-color: var(--accent);
+}
+
+.prom-noeud.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+}
+
+.prom-noeud svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--accent);
+}
+
+.prom-noeud-titre {
+  font-weight: 750;
+}
+
+.prom-noeud-sous {
+  color: var(--texte-secondaire);
+  font-size: 0.82rem;
+  font-family: var(--mono);
+}
+
+.prom-colonne {
+  flex: 1 1 12rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.prom-fleche {
+  align-self: center;
+  color: var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-align: center;
+  max-width: 6.5rem;
+  flex-shrink: 0;
+}
+
+.prom-fleche svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ---- Faux tableau de bord Grafana ---- */
+
+.grafana-cadre {
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: #0a0e16;
+  padding: 1rem 1.1rem;
+  margin: 0.5rem 0 1.15rem;
+}
+
+.grafana-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.grafana-titre {
+  font-weight: 750;
+  font-size: 1.05rem;
+}
+
+.grafana-period {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--texte-discret);
+}
+
+.grafana-panneaux {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.grafana-panneau {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  background: var(--panneau-2);
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  transition: border-color var(--transition-rapide);
+}
+
+.grafana-panneau:hover {
+  border-color: var(--accent);
+}
+
+.grafana-panneau.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+}
+
+.grafana-panneau-titre {
+  font-size: 0.82rem;
+  color: var(--texte-secondaire);
+  margin-bottom: 0.25rem;
+}
+
+.grafana-valeur {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.grafana-sparkline {
+  width: 100%;
+  height: 2.6rem;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 900px) {
+  .supervision-flux,
+  .prom-schema {
+    flex-direction: column;
+  }
+  .supervision-fleche,
+  .prom-fleche {
+    transform: rotate(90deg);
+    margin: 0 auto;
+  }
+  .obs-explorateur {
+    grid-template-columns: 1fr;
+  }
+  .obs-liste {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+  }
+  .obs-item {
+    flex: 0 0 10.5rem;
+  }
+  .obs-item-resume {
+    display: none;
+  }
+  .grafana-panneaux {
+    grid-template-columns: 1fr;
+  }
+}

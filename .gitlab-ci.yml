@@ -1,0 +1,103 @@
+# Pipeline CI/CD GitLab — présentation interactive DevOps (Phase 3)
+#
+# Quatre stages séquentiels:
+#   lint   → ESLint sur tout le code du projet (npm run lint)
+#   test   → suite Jest en mode CI avec couverture (npm run test:ci)
+#   build  → build de production Vite (npm run build), dist/ en artefact
+#   docker → image de production construite depuis le Dockerfile du dépôt
+#            (validation du Dockerfile en CI — aucun push ni déploiement)
+#
+# Chaque stage s'arrête si le précédent échoue : pas de tests sur du code
+# qui ne passe pas le lint, pas d'image de production sur des tests rouges.
+#
+# Production réservée à main : lint et test tournent sur toutes les branches
+# et demandes de fusion, mais les jobs build (artefact dist/) et docker
+# (construction de l'image de production) ne sont créés que pour les
+# pipelines dont la branche source est « main » (voir leurs rules).
+
+stages:
+  - lint
+  - test
+  - build
+  - docker
+
+# Toutes les tâches tournent dans la même image Node (LTS, glibc Debian pour
+# les dépendances natives éventuelles), avec le cache npm : la clé du cache
+# dépend du lockfile (package-lock.json), donc le cache n'est invalidé que
+# lorsque les dépendances changent réellement.
+default:
+  image: node:24
+  cache:
+    key:
+      files:
+        - package-lock.json
+    paths:
+      - .npm
+  before_script:
+    # Installation reproductible depuis le lockfile, avant chaque job.
+    - npm ci
+
+variables:
+  # Dirige le cache npm de chaque job vers le dossier .npm mis en cache
+  # ci-dessus : les téléchargements de packages sont réutilisés d'un run
+  # à l'autre tant que package-lock.json ne change pas.
+  NPM_CONFIG_CACHE: "$CI_PROJECT_DIR/.npm"
+
+lint:
+  stage: lint
+  script:
+    - npm run lint
+
+test:
+  stage: test
+  script:
+    - npm run test:ci
+  artifacts:
+    # Rapport de couverture conservé même si un test échoue (diagnostic).
+    when: always
+    paths:
+      - coverage/
+    expire_in: 1 week
+
+build:
+  stage: build
+  script:
+    - npm run build
+  # Production uniquement depuis main : sur les autres branches (et sur les
+  # MRs, dont la branche source est la branche de fonctionnalité), ce job
+  # n'est même pas créé. Lint et test, eux, continuent de tourner partout.
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+# Image de production : construite depuis le Dockerfile multi-étapes du
+# dépôt (build Vite en Node, service Nginx Alpine — voir DEPLOYMENT.md).
+# Portée volontairement limitée à cette phase : le job construit l'image
+# dans le daemon Docker-in-Docker du runner pour la valider de bout en bout,
+# puis le runner la détruit avec le job. Aucun push vers un registre, aucun
+# déploiement distant (ni Vercel, ni serveur) n'est configuré ici.
+#
+# Le stage docker ne démarre que si lint, test ET build ont réussi (les
+# stages GitLab sont séquentiels par défaut, et aucun job ici ne déclare
+# allow_failure) : aucun « needs » n'est utilisé, pour ne pas contourner
+# cet ordre. Comme build, il est réservé à la branche main.
+#
+# Prérequis côté GitLab : un runner capable d'exécuter le service
+# docker:27-dind en mode privilégié (runners partagés GitLab.com ou runner
+# auto-hébergé configuré en conséquence).
+docker:
+  stage: docker
+  image: docker:27
+  services:
+    - docker:27-dind
+  variables:
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: "/certs"
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+  script:
+    - docker build -f Dockerfile -t "devops-presentation:$CI_COMMIT_SHORT_SHA" .
+    - docker image inspect "devops-presentation:$CI_COMMIT_SHORT_SHA" --format '{{.Id}}'

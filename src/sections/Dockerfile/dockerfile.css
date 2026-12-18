@@ -1,0 +1,321 @@
+/* Styles propres à la section « Dockerfile » */
+
+/* ---- Processus de build (diapositive 1) ---- */
+
+.df-etapes {
+  display: flex;
+  align-items: stretch;
+  gap: 0.9rem;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.df-etape-boite {
+  flex: 1;
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.df-etape-boite svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--accent);
+}
+
+.df-etape-titre {
+  font-weight: 750;
+}
+
+.df-etape-texte {
+  color: var(--texte-secondaire);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.df-fleche {
+  align-self: center;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.df-fleche svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* ---- Explorateur d'instructions ---- */
+
+.instr-explorateur {
+  display: grid;
+  grid-template-columns: 13.5rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+.instr-liste {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.instr-item {
+  width: 100%;
+  text-align: left;
+  background: var(--panneau-2);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  transition: border-color var(--transition-rapide);
+}
+
+.instr-item:hover {
+  border-color: var(--accent);
+}
+
+.instr-item.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+}
+
+.instr-nom {
+  font-family: var(--mono);
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.instr-resume {
+  font-size: 0.78rem;
+  color: var(--texte-secondaire);
+  line-height: 1.35;
+}
+
+.instr-detail {
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.25rem 1.4rem;
+  animation: instr-apparition 250ms ease;
+}
+
+@keyframes instr-apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.instr-detail-titre {
+  font-family: var(--mono);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.instr-detail h3 {
+  font-size: 0.95rem;
+  margin: 1.05rem 0 0.4rem;
+  color: var(--accent);
+}
+
+.instr-detail p {
+  color: var(--texte-secondaire);
+}
+
+.instr-syntaxe {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  padding: 0.65rem 0.85rem;
+  overflow-x: auto;
+  white-space: nowrap;
+  color: var(--texte);
+}
+
+.instr-attention {
+  border-top: 1px solid var(--bordure);
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  color: var(--attention);
+  font-weight: 650;
+}
+
+.instr-detail .instr-attention-texte {
+  color: var(--texte-secondaire);
+  margin-top: 0.3rem;
+}
+
+/* ---- Exemple Node : couches + cache ---- */
+
+.couches-grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 0.4rem;
+}
+
+.scenarios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1.1rem;
+}
+
+.scenario-bouton {
+  background: var(--panneau-2);
+  border: 1px solid var(--bordure-forte);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-rapide);
+}
+
+.scenario-bouton:hover {
+  border-color: var(--accent);
+}
+
+.scenario-bouton.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+  color: var(--texte);
+}
+
+.couches-pile {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.couche-item {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  background: var(--panneau-2);
+  padding: 0.6rem 0.85rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  transition: border-color var(--transition-rapide);
+}
+
+.couche-item:hover {
+  border-color: var(--accent);
+}
+
+.couche-item.selectionnee {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+}
+
+.couche-item.reconstruite {
+  border-left: 4px solid var(--attention);
+}
+
+.couche-item.cache {
+  border-left: 4px solid var(--succes);
+}
+
+.couche-titre-ligne {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.couche-titre {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.couche-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem;
+  white-space: nowrap;
+}
+
+.couche-badge.cache {
+  background: rgba(52, 211, 153, 0.16);
+  color: var(--succes);
+}
+
+.couche-badge.reconstruite {
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--attention);
+}
+
+.couche-texte {
+  font-size: 0.84rem;
+  color: var(--texte-secondaire);
+  line-height: 1.4;
+}
+
+.couches-explication {
+  border: 1px solid var(--bordure-forte);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.1rem 1.3rem;
+  margin-top: 1rem;
+  animation: instr-apparition 250ms ease;
+}
+
+.couches-explication h3 {
+  font-size: 1.08rem;
+  margin-bottom: 0.4rem;
+}
+
+.couches-explication p {
+  color: var(--texte-secondaire);
+}
+
+@media (max-width: 900px) {
+  .df-etapes {
+    flex-direction: column;
+  }
+  .df-fleche {
+    transform: rotate(90deg);
+    margin: 0 auto;
+  }
+  .instr-explorateur {
+    grid-template-columns: 1fr;
+  }
+  .instr-liste {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+  }
+  .instr-item {
+    flex: 0 0 9.5rem;
+  }
+  .instr-resume {
+    display: none;
+  }
+  .couches-grille {
+    grid-template-columns: 1fr;
+  }
+}

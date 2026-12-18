@@ -1,0 +1,233 @@
+/* ---- Boutons ---- */
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--panneau);
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon-petit);
+  padding: 0.45rem 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-rapide), background var(--transition-rapide);
+}
+
+.bouton:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--panneau-2);
+}
+
+.bouton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.bouton-primaire {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #06121f;
+}
+
+.bouton-primaire:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.1);
+}
+
+.bouton svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* ---- Bloc de code : volontairement simple et fiable.
+   Pas de coloration syntaxique maison : du monospace lisible,
+   des numéros de ligne et une mise en avant optionnelle. ---- */
+
+.bloc-code {
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: #0a0e16;
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.bloc-code-entete {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.9rem;
+  border-bottom: 1px solid var(--bordure);
+  background: var(--panneau);
+  font-size: 0.85rem;
+}
+
+.bloc-code-titre {
+  font-weight: 650;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bloc-code-etiquette {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--texte-discret);
+}
+
+.bloc-code-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.bouton-copier {
+  background: transparent;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  padding: 0.2rem 0.55rem;
+  font-size: 0.78rem;
+  color: var(--texte-secondaire);
+  cursor: pointer;
+}
+
+.bouton-copier:hover {
+  border-color: var(--accent);
+  color: var(--texte);
+}
+
+.bloc-code pre {
+  margin: 0;
+  overflow-x: auto;
+  padding: 0.9rem 0;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.bloc-code-ligne {
+  display: flex;
+  padding-right: 1rem;
+}
+
+.bloc-code-ligne.mise-en-avant {
+  background: var(--accent-fond);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.bloc-code-numero {
+  flex: 0 0 3rem;
+  text-align: right;
+  padding-right: 1rem;
+  color: var(--texte-discret);
+  user-select: none;
+}
+
+.bloc-code-contenu {
+  white-space: pre;
+  color: var(--texte);
+}
+
+.bloc-code-pied {
+  padding: 0.6rem 0.9rem;
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-secondaire);
+  font-size: 0.88rem;
+  background: var(--panneau-2);
+}
+
+/* ---- Encadré d'explication ---- */
+
+.encadre {
+  border: 1px solid var(--bordure);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--rayon-petit);
+  background: var(--panneau-2);
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+  max-width: 46rem;
+}
+
+.encadre-titre {
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.encadre-titre svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex-shrink: 0;
+}
+
+.encadre p + p {
+  margin-top: 0.5rem;
+}
+
+.encadre p {
+  color: var(--texte-secondaire);
+}
+
+.encadre-attention {
+  border-left-color: var(--attention);
+}
+.encadre-attention .encadre-titre {
+  color: var(--attention);
+}
+
+.encadre-succes {
+  border-left-color: var(--succes);
+}
+.encadre-succes .encadre-titre {
+  color: var(--succes);
+}
+
+/* ---- Tableau comparatif ---- */
+
+.tableau-conteneur {
+  overflow-x: auto;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  margin: 1rem 0;
+}
+
+.tableau-comparatif {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 640px;
+  font-size: 0.95rem;
+}
+
+.tableau-comparatif th,
+.tableau-comparatif td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.tableau-comparatif thead th {
+  background: var(--panneau);
+  font-weight: 700;
+  border-bottom: 2px solid var(--accent);
+}
+
+.tableau-comparatif tbody th {
+  font-weight: 650;
+  color: var(--texte);
+  white-space: nowrap;
+}
+
+.tableau-comparatif td {
+  color: var(--texte-secondaire);
+}
+
+.tableau-comparatif tbody tr:last-child th,
+.tableau-comparatif tbody tr:last-child td {
+  border-bottom: none;
+}

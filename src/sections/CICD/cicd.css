@@ -1,0 +1,282 @@
+/* Styles propres à la section « CI/CD : les fondamentaux » */
+
+/* ---- Flux manuel vs automatisé (diapositive 1) ---- */
+
+.flux-ligne {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  margin: 0.4rem 0 0.4rem;
+}
+
+.flux-boite {
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon-petit);
+  background: var(--panneau);
+  padding: 0.5rem 0.8rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.flux-boite.manuelle {
+  border-color: var(--danger);
+  color: var(--texte-secondaire);
+}
+
+.flux-boite.automatique {
+  border-color: var(--succes);
+}
+
+.flux-fleche {
+  color: var(--texte-discret);
+  flex-shrink: 0;
+  display: flex;
+}
+
+.flux-fleche svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.flux-legende {
+  font-size: 0.85rem;
+  color: var(--texte-discret);
+  margin-bottom: 1.1rem;
+}
+
+/* ---- Spectre d'automatisation (diapositive 2) ---- */
+
+.spectre {
+  margin: 1.1rem 0 0.3rem;
+}
+
+.spectre-barre {
+  position: relative;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--texte-discret), var(--accent), var(--succes));
+}
+
+.spectre-marqueur {
+  position: absolute;
+  top: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: var(--fond);
+  border: 3px solid var(--texte);
+  transform: translate(-50%, -50%);
+  transition: left 350ms ease;
+}
+
+.spectre-etiquettes {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--texte-secondaire);
+}
+
+/* ---- Explorateur de notions ---- */
+
+.cicd-explorateur {
+  display: grid;
+  grid-template-columns: 14.5rem 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  margin-top: 0.5rem;
+}
+
+.cicd-liste {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cicd-item {
+  width: 100%;
+  text-align: left;
+  background: var(--panneau-2);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  transition: border-color var(--transition-rapide);
+}
+
+.cicd-item:hover {
+  border-color: var(--accent);
+}
+
+.cicd-item.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+}
+
+.cicd-item-nom {
+  font-weight: 800;
+  font-size: 0.95rem;
+}
+
+.cicd-item-resume {
+  font-size: 0.78rem;
+  color: var(--texte-secondaire);
+  line-height: 1.35;
+}
+
+.cicd-detail {
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.25rem 1.4rem;
+  animation: cicd-apparition 250ms ease;
+}
+
+@keyframes cicd-apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cicd-detail-titre {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.cicd-detail h3 {
+  font-size: 0.95rem;
+  margin: 1.05rem 0 0.4rem;
+  color: var(--accent);
+}
+
+.cicd-detail p {
+  color: var(--texte-secondaire);
+}
+
+/* ---- Stepper du pipeline complet ---- */
+
+.pipeline-etapes {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0 1.15rem;
+  list-style: none;
+  padding: 0;
+}
+
+.pipeline-etape-bouton {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--panneau-2);
+  border: 1px solid var(--bordure-forte);
+  border-radius: 999px;
+  padding: 0.4rem 0.85rem 0.4rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 650;
+  cursor: pointer;
+  transition: border-color var(--transition-rapide);
+}
+
+.pipeline-etape-bouton:hover {
+  border-color: var(--accent);
+}
+
+.pipeline-etape-bouton.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+  color: var(--texte);
+}
+
+.pipeline-etape-bouton svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.pipeline-numero {
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: var(--panneau);
+  border: 1px solid var(--bordure-forte);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.pipeline-etape-bouton.selectionne .pipeline-numero {
+  background: var(--accent);
+  color: #06121f;
+  border-color: var(--accent);
+}
+
+.pipeline-detail {
+  border: 1px solid var(--bordure-forte);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.15rem 1.35rem;
+  animation: cicd-apparition 250ms ease;
+}
+
+.pipeline-detail h3 {
+  font-size: 1.15rem;
+  margin-bottom: 0.45rem;
+}
+
+.pipeline-detail p {
+  color: var(--texte-secondaire);
+}
+
+.pipeline-progression {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--bordure);
+  margin-top: 1rem;
+  overflow: hidden;
+}
+
+.pipeline-progression-remplie {
+  height: 100%;
+  background: var(--accent);
+  transition: width 300ms ease;
+}
+
+.pipeline-navigation {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .cicd-explorateur {
+    grid-template-columns: 1fr;
+  }
+  .cicd-liste {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+  }
+  .cicd-item {
+    flex: 0 0 11rem;
+  }
+  .cicd-item-resume {
+    display: none;
+  }
+}

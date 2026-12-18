@@ -1,0 +1,203 @@
+/* Styles propres à la section « CI/CD : GitLab, Jenkins, GitHub Actions » */
+
+/* ---- Explorateur de code par blocs (fichiers de pipeline) ---- */
+
+.outil-blocs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1.1rem;
+}
+
+.outil-bloc-bouton {
+  background: var(--panneau-2);
+  border: 1px solid var(--bordure-forte);
+  border-radius: 999px;
+  padding: 0.4rem 0.95rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transition-rapide);
+}
+
+.outil-bloc-bouton:hover {
+  border-color: var(--accent);
+}
+
+.outil-bloc-bouton.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+  color: var(--texte);
+}
+
+.outil-code-grille {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.outil-explication {
+  border: 1px solid var(--bordure-forte);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 1.15rem 1.35rem;
+  animation: outil-apparition 250ms ease;
+}
+
+@keyframes outil-apparition {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.outil-explication h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.6rem;
+}
+
+.outil-explication p {
+  color: var(--texte-secondaire);
+}
+
+.outil-explication p + p {
+  margin-top: 0.6rem;
+}
+
+.outil-explication ul {
+  margin-top: 0.4rem;
+  padding-left: 1.2rem;
+  color: var(--texte-secondaire);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.outil-explication code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  color: var(--accent);
+}
+
+/* ---- Flux d'étapes (GitLab) ---- */
+
+.outil-flux {
+  display: flex;
+  align-items: stretch;
+  gap: 0.9rem;
+  margin: 0.5rem 0 1.25rem;
+  flex-wrap: wrap;
+}
+
+.outil-flux-boite {
+  flex: 1 1 10rem;
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.outil-flux-boite svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--accent);
+}
+
+.outil-flux-titre {
+  font-weight: 750;
+}
+
+.outil-flux-texte {
+  color: var(--texte-secondaire);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.outil-flux-fleche {
+  align-self: center;
+  color: var(--accent);
+  flex-shrink: 0;
+  display: flex;
+}
+
+.outil-flux-fleche svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+/* ---- Architecture Jenkins ---- */
+
+.jenkins-schema {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.jenkins-noeud {
+  flex: 1 1 11rem;
+  border: 1px solid var(--bordure-forte);
+  border-radius: var(--rayon);
+  background: var(--panneau-2);
+  padding: 0.95rem 1.05rem;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: border-color var(--transition-rapide);
+}
+
+.jenkins-noeud:hover {
+  border-color: var(--accent);
+}
+
+.jenkins-noeud.selectionne {
+  border-color: var(--accent);
+  background: var(--accent-fond);
+}
+
+.jenkins-noeud svg {
+  width: 1.7rem;
+  height: 1.7rem;
+  color: var(--accent);
+}
+
+.jenkins-noeud-titre {
+  font-weight: 750;
+}
+
+.jenkins-fleche {
+  color: var(--accent);
+  display: flex;
+  flex-shrink: 0;
+}
+
+.jenkins-fleche svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .outil-code-grille {
+    grid-template-columns: 1fr;
+  }
+  .outil-flux {
+    flex-direction: column;
+  }
+  .outil-flux-fleche {
+    transform: rotate(90deg);
+    margin: 0 auto;
+  }
+}
