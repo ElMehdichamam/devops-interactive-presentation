@@ -21,10 +21,11 @@ stages:
   - build
   - docker
 
-# Toutes les tâches tournent dans la même image Node (LTS, glibc Debian pour
-# les dépendances natives éventuelles), avec le cache npm : la clé du cache
-# dépend du lockfile (package-lock.json), donc le cache n'est invalidé que
-# lorsque les dépendances changent réellement.
+# Les jobs Node (lint, test, build) tournent dans la même image Node (LTS,
+# glibc Debian pour les dépendances natives éventuelles), avec le cache npm :
+# la clé du cache dépend du lockfile (package-lock.json), donc le cache n'est
+# invalidé que lorsque les dépendances changent réellement. Le job docker,
+# lui, surcharge image et before_script — voir plus bas.
 default:
   image: node:24
   cache:
@@ -96,6 +97,10 @@ docker:
   variables:
     DOCKER_DRIVER: overlay2
     DOCKER_TLS_CERTDIR: "/certs"
+  # Annule le before_script global (npm ci) hérité de « default » : l'image
+  # docker:27 ne contient ni Node.js ni npm — l'installation des dépendances
+  # se fait déjà à l'intérieur du Dockerfile, dans son étape Node.
+  before_script: []
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
   script:
